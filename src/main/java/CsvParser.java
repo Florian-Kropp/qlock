@@ -1,38 +1,51 @@
-import com.opencsv.CSVReader;
-import com.opencsv.exceptions.CsvValidationException;
-
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class CsvParser {
 
-    public CsvParser() {
+    public Lexicon getLexiconFromFile(File file) throws IOException {
+        Lexicon lexicon;
+        FileSegment segment = getFileSegment(file, new Coordinate(2, 1), new Coordinate(3, 1));
+        lexicon = new Lexicon(segment.segment(), segment.getColumnCount());
+        return lexicon;
     }
 
-    public Pattern processCsv(File file) {
-        ArrayList<String[]> content = new ArrayList<>();
-        ArrayList<String[]> lexiconSection = new ArrayList<>();
-        ArrayList<String[]> contentSection = new ArrayList<>();
-        try (BufferedReader br = new BufferedReader(new FileReader(file))) {
+    public FileSegment getGridFromFile(File file) throws IOException {
+        return getFileSegment(file, new Coordinate(0, 1), new Coordinate(1, 1));
+    }
 
-            String lineString;
-            String[] lineArray;
-            boolean firstLine = true;
-            while ((lineString = br.readLine()) != null) {
-                lineArray = new String[lineString.length()];
-                for (int i = 0; i < lineString.length(); i++) {
-                    lineArray[i] = String.valueOf(lineString.charAt(i));
-                }
-            }
-        } catch (IOException e) {
-            System.out.println("Error reading file.");
+    private FileSegment getFileSegment(File file, Coordinate infoStartField, Coordinate infoEndField) throws IOException {
+        ArrayList<String[]> segment = new ArrayList<>();
+        ArrayList<String[]> fileAsList = convertPatternFileToList(file);
+
+        String[] segmentStart = fileAsList.get(infoStartField.y())[infoStartField.x()].split(",");
+        int startRow = Integer.parseInt(segmentStart[0]);
+        int startColumn = Integer.parseInt(segmentStart[1]);
+
+        String[] segmentEnd = fileAsList.get(infoEndField.y())[infoEndField.x()].split(",");
+        int endRow = Integer.parseInt(segmentEnd[0]);
+        int endColumn = Integer.parseInt(segmentEnd[1]);
+
+        for (int iRow = startRow; iRow <= endRow; iRow++) {
+            String[] row = fileAsList.get(iRow);
+            row = Arrays.copyOfRange(row, startColumn, endColumn + 1);
+            segment.add(row);
         }
+        return new FileSegment(segment);
+    }
 
-
-
-
+    private ArrayList<String[]> convertPatternFileToList(File file) throws IOException {
+        ArrayList<String[]> result;
+        try (BufferedReader bufferedReader = new BufferedReader(new FileReader(file))) {
+            result = new ArrayList<>();
+            String cLine;
+            String[] line;
+            while ((cLine = bufferedReader.readLine()) != null) {
+                line = cLine.split(";");
+                result.add(line);
+            }
+            return result;
+        }
     }
 }

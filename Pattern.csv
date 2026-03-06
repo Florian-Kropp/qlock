@@ -1,0 +1,61 @@
+Start x|y	End x|y	Lexicon start	Lexicon end																
+3,A	22,T	24,A	61,B																
+E	S	W	L	I	S	T	V	B	F	Ü	N	F	O	V	O	R	C	E	W
+Q	Z	X	P	Z	W	E	I	N	S	I	E	B	E	N	Q	W	N	J	A
+W	P	K	L	W	D	R	E	I	E	D	U	V	K	O	S	I	J	O	H
+R	T	B	H	Ö	B	T	R	A	C	S	N	I	Q	Ü	T	K	Z	T	B
+X	T	H	A	L	B	R	T	B	H	V	W	B	Z	S	G	A	E	Z	A
+Q	I	U	C	F	X	I	E	Z	S	X	Ö	N	G	N	A	C	H	U	B
+D	F	C	H	B	O	Ö	L	I	U	C	V	M	P	A	V	B	N	K	V
+C	V	Z	T	V	I	G	F	G	N	B	V	C	X	Y	Ä	N	J	M	G
+V	U	N	D	O	M	U	K	A	Z	W	A	N	Z	I	G	S	U	H	R
+B	I	L	L	N	Z	N	F	Y	U	T	G	A	Q	W	E	R	T	Z	E
+N	U	K	L	M	W	S	Ü	H	J	A	S	L	V	O	P	H	J	I	R
+M	K	J	U	Z	E	I	N	S	E	C	H	S	I	E	B	E	N	K	T
+O	J	D	R	E	I	D	F	I	J	H	M	Z	E	U	I	O	E	L	F
+K	H	R	H	H	R	Q	P	O	V	T	Ö	L	R	L	Z	H	U	J	Z
+L	G	A	Z	N	Z	C	V	F	X	C	L	H	G	I	Q	B	N	Q	U
+Ö	T	V	B	U	I	O	U	N	D	G	V	B	J	K	A	G	N	A	I
+U	N	Z	W	Ö	L	F	A	P	T	F	C	N	M	H	D	R	E	I	O
+Q	L	V	F	P	J	Ü	Q	A	G	M	N	ß	Q	R	H	L	I	L	J
+Ü	K	I	Z	W	A	N	H	J	Z	Q	V	I	E	R	I	B	K	Q	Z
+H	J	U	B	Z	U	F	O	K	I	Z	I	G	K	J	H	U	K	C	J
+																			
+ES	H,3,A,B																		
+IST	H,3,E,G																		
+UHR	H,11,R,T																		
+M_UND	H,11,B,D																		
+S_UND	H,18,H,J																		
+M_EIN	H,14,F,H																		
+S_EIN	H,4,G,I																		
+M_EINS	H,14,F,I																		
+M_ZWEI	V,F,12,15																		
+S_ZWEI	H,4,E,H																		
+M_DREI	H,15,C,F																		
+S_DREI	H,5,F,I																		
+M_VIER	V,N,13,16																		
+S_VIER	V,H,3,6																		
+M_FUENF	V,H,12,15																		
+S_FUENF	H,3,J,M																		
+M_SECHS	H,14,I,M																		
+S_SECHS	V,J,4,8																		
+M_SIEB	H,14,M,P																		
+M_SIEBEN	H,14,M,R																		
+S_SIEBEN	H,4,J,O																		
+M_ACHT	V,K,13,16																		
+S_ACHT	V,D,7,10																		
+M_NEUN	V,R,14,17																		
+S_NEUN	V,L,3,6																		
+M_ZEHN	V,E,14,17																		
+S_ZEHN	V,R,6,9																		
+M_ELF	H,15,R,T																		
+S_ELF	V,H,8,10																		
+M_ZWOELF	H,19,C,G																		
+S_ZWOELF	V,E,4,8																		
+M10_ZWAN	H,21,D,G																		
+M10_DREI	H,19,P,S																		
+M10_VIER	H,21,L,O																		
+M10_FUENF	V,G,19,22																		
+M_SSIG	V,M,20,22																		
+M_ZIG	H,22,K,M																		
+S_ZWANZIG	H,11,J,P																		

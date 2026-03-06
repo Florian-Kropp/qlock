@@ -7,12 +7,14 @@ public enum ClockWord {
     NACH(-1), HALB(-1), UHR(-1), NULL(-1),
 
     //Minuten ClockWords
-    M_FUENF(5), M_ZEHN(10), M_ZWANZIG(20),
+    M_UND(-1), M_EIN(1), M_EINS(1), M_ZWEI(2), M_DREI(3), M_VIER(4), M_FUENF(5), M_SECHS(6), M_SIEB(7),
+    M_SIEBEN(7), M_ACHT(8), M_NEUN(9), M_ZEHN(10), M_ELF(11), M_ZWOELF(12), M10_ZWAN(20), M_ZWANZIG(20), M10_DREI(30),
+    M10_VIER(40), M10_FUENF(50), M_SSIG(-1), M_ZIG(-1),
 
     //Stunden ClockWords
-    S_EIN(1), S_ZWEI(2), S_DREI(3), S_VIER(4), S_FUENF(5),
+    S_NULL(0), S_EIN(1), S_ZWEI(2), S_DREI(3), S_VIER(4), S_FUENF(5),
     S_SECHS(6), S_SIEBEN(7), S_ACHT(8), S_NEUN(9), S_ZEHN(10),
-    S_ELF(11), S_ZWOELF(12);
+    S_ELF(11), S_ZWOELF(12), S_UND(-1), S_ZWANZIG(20);
 
     private final int value;
 

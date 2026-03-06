@@ -1,22 +1,33 @@
 import javax.swing.*;
 import java.awt.*;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
 
 public class Controller {
     private HashMap<ClockWord, ArrayList<CharLabel>> labelXWordMap;
     private ArrayList<CharLabel> allLabels;
-    private QlockFrame frame;
     private PatternManager patternManager;
+    private UI ui;
+
+    private String DEFAULT_PATTERN_PATH = "C:/Users/kroppf/IdeaProjects/qLockv2/Pattern.csv";
 
     public void init() {
+        patternManager = new PatternManager();
+        patternManager.loadPattern(new File(DEFAULT_PATTERN_PATH));
+        ui = new UI();
+        ui.showPattern(patternManager.getCurrentPattern());
+
+
+
         labelXWordMap = new HashMap<>();
         allLabels = new ArrayList<>();
         frame = setUpFrame();
-        patternManager = new PatternManager();
+
         buildLabels(frame.getPanelCenter(), false);
         frame.setVisible(true);
         buildLabelXWordMap();
+
         Clock qlock = new Clock();
         qlock.addClockUpdateListener(this::onUpdate);
         qlock.startClock();
@@ -81,15 +92,5 @@ public class Controller {
         int WINDOW_WIDTH = 500;
         int WINDOW_HEIGHT = 500;
         return new QlockFrame(ROW_COUNT, COLUMN_COUNT, WINDOW_WIDTH, WINDOW_HEIGHT);
-    }
-
-    private void buildLabels(JPanel panelCenter, boolean isAdvanced) {
-        CharLabel label;
-        String[] qlockChars = (isAdvanced ? stepsOf1 : stepsOf5);
-        for (String c : qlockChars) {
-            label = new CharLabel(c);
-            panelCenter.add(label);
-            allLabels.add(label);
-        }
     }
 }
