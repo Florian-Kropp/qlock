@@ -8,7 +8,10 @@ public class PatternManager {
     public void loadPattern(File file) {
         CsvParser parser = new CsvParser();
         try {
-            currentPattern = new Pattern(parser.getGridFromFile(file), parser.getLexiconFromFile(file));
+            FileSegment grid = parser.getGridFromFile(file);
+            Lexicon lexicon = parser.getLexiconFromFile(file, grid.getColumnCount());
+            PatternType patternType = PatternType.fromName(parser.getContentOfField(file, new Coordinate(0, 1)));
+            currentPattern = new Pattern(grid, lexicon, patternType);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

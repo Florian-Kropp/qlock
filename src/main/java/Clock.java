@@ -8,22 +8,30 @@ import java.util.concurrent.TimeUnit;
 public class Clock {
 
     private final List<ClockUpdateListener> listeners = new ArrayList<>();
+    private final PatternType patternType;
+
+    public Clock(PatternType patternType) {
+        this.patternType = patternType;
+    }
 
     public void startClock() {
         final TimeUnit TIMEUNIT = TimeUnit.SECONDS;
-        final int PERIOD = 1;
+        final int PERIOD = 30;
 
         ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
         Runnable clock = () -> {
             Integer[] time = getTime();
-            if (time[0] > 20) {
-                time[1]+=1;
+            ArrayList<ClockWord> activeWords = new ArrayList<>();
+            for (ClockWord clockWord : patternType.getWords()) {
+                int[] minutes = clockWord.getHelper().getMinutes();
+                int[] hours = clockWord.getHelper().getHours();
+                if (FktHelp.IsIntInArray(minutes, time[0]) && FktHelp.IsIntInArray(hours, time[1])) {
+                    System.out.println(clockWord.getWord() + " wird aktiviert.");
+                    activeWords.add(clockWord);
+                }
             }
-            ArrayList<ClockWord> activeWords = ClockWord.getEnumsByMinute(time[0]);
-            activeWords.addAll(List.of(ClockWord.ES_IST, ClockWord.getEnumByHour(time[1])));
-
             for (ClockUpdateListener listener : listeners) {
-                listener.onUpdate(activeWords);
+                listener.onUpdate(activeWords.toArray(new ClockWord[0]));
             }
         };
         scheduler.scheduleAtFixedRate(clock, 0, PERIOD, TIMEUNIT);
