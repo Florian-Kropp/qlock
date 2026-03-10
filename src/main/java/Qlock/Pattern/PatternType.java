@@ -1,3 +1,5 @@
+package Qlock.Pattern;
+
 import java.util.HashMap;
 
 public interface PatternType {
@@ -14,15 +16,14 @@ public interface PatternType {
         return REGISTRY.get(name.toUpperCase());
     }
 
-    PatternType DEFAULT = create("DEFAULT", new ClockWord[]{
-
+    PatternType NORMAL = create("NORMAL", new ClockWord[]{
     });
 
     PatternType ADVANCED = create("ADVANCED", new ClockWord[]{
             new ClockWord("ES"),
             new ClockWord("IST"),
             new ClockWord("UHR"),
-            //starting x > 20 && except x / 10 new ClockWord("M_UND"),
+            //starting x > 20 && except x / 10 new Pattern.ClockWord("M_UND"),
             new ClockWord("M_UND", new int[]{
                     21,22,23,24,25,26,27,28,29,31,32,33,34,35,36,37,38,39,
                     41,42,43,44,45,46,47,48,49,51,52,53,54,55,56,57,58,59

@@ -1,3 +1,9 @@
+package Qlock.Clock;
+
+import Qlock.FktHelp;
+import Qlock.Pattern.ClockWord;
+import Qlock.Pattern.PatternType;
+
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -7,8 +13,13 @@ import java.util.concurrent.TimeUnit;
 
 public class Clock {
 
+    public interface ClockUpdateListener {
+        void onUpdate(ClockWord[] activeWords);
+    }
+
     private final List<ClockUpdateListener> listeners = new ArrayList<>();
     private final PatternType patternType;
+    private ScheduledExecutorService scheduler;
 
     public Clock(PatternType patternType) {
         this.patternType = patternType;
@@ -16,9 +27,9 @@ public class Clock {
 
     public void startClock() {
         final TimeUnit TIMEUNIT = TimeUnit.SECONDS;
-        final int PERIOD = 30;
+        final int PERIOD = 5;
 
-        ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
+        scheduler = Executors.newSingleThreadScheduledExecutor();
         Runnable clock = () -> {
             Integer[] time = getTime();
             ArrayList<ClockWord> activeWords = new ArrayList<>();
@@ -37,12 +48,16 @@ public class Clock {
         scheduler.scheduleAtFixedRate(clock, 0, PERIOD, TIMEUNIT);
     }
 
+    public void stopClock() {
+        scheduler.shutdown();
+    }
+
     private Integer[] getTime() {
         LocalTime time = LocalTime.now();
         return new Integer[] {time.getMinute(), time.getHour()};
     }
 
-    public void addClockUpdateListener(ClockUpdateListener listener) {
+    public void addListener(ClockUpdateListener listener) {
         listeners.add(listener);
     }
 }

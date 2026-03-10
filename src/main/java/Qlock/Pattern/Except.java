@@ -1,3 +1,5 @@
+package Qlock.Pattern;
+
 public record Except(int[] values) {
 
     @Override

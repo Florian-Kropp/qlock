@@ -1,3 +1,5 @@
+package Qlock.Pattern;
+
 public class ClockWord {
     private final String word;
     private final ClockWordHelper helper;

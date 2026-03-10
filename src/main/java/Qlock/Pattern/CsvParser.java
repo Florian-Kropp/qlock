@@ -1,3 +1,5 @@
+package Qlock.Pattern;
+
 import java.io.*;
 import java.util.ArrayList;
 import java.util.Arrays;

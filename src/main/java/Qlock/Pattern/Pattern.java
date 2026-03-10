@@ -1,3 +1,5 @@
+package Qlock.Pattern;
+
 public class Pattern {
 
     private final FileSegment grid;

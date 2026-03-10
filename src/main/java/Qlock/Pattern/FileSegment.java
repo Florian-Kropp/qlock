@@ -1,3 +1,5 @@
+package Qlock.Pattern;
+
 import java.util.ArrayList;
 
 public record FileSegment(ArrayList<String[]> segment) {

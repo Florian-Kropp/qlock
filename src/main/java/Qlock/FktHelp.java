@@ -1,3 +1,5 @@
+package Qlock;
+
 public class FktHelp {
 
     public static boolean IsIntInArray(int[] arr, int num) {

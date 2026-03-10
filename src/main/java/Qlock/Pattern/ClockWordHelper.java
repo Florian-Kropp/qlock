@@ -1,12 +1,36 @@
+package Qlock.Pattern;
+
+import Qlock.FktHelp;
+
+import java.util.ArrayList;
+
 public class ClockWordHelper {
 
+
+    private ArrayList<ArrayList<int[]>> rules;
+    private int currentRuleSet;
     private int[] minutes;
     private int[] hours;
+
+    public ClockWordHelper() {
+        rules = new ArrayList<>();
+        currentRuleSet = 0;
+    }
+
+    public void newRuleSet() {
+        rules.add(new ArrayList<>());
+    }
+
+    public void setCurrentRuleSet(int ruleSet) {
+        currentRuleSet =
+    }
 
     public void setAll(int[] minutes, int[] hours) {
         this.minutes = minutes;
         this.hours = hours;
     }
+
+
 
     public void setHours(int[] hours) {
         this.hours = hours;
