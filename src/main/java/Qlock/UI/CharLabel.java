@@ -21,5 +21,4 @@ public class CharLabel extends JLabel {
             this.setBackground(COLOR_OFF);
         }
     }
-
 }

@@ -1,4 +1,4 @@
-package Qlock.Pattern;
+package Qlock.Utils;
 
 public record Except(int[] values) {
 

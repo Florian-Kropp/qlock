@@ -1,8 +1,20 @@
 package Qlock.Pattern;
 
+import static Qlock.Utils.FktHelp.convertListToArray;
+
 import java.util.ArrayList;
 
-public record FileSegment(ArrayList<String[]> segment) {
+public class FileSegment {
+
+    private final ArrayList<String[]> segment;
+
+    public FileSegment(ArrayList<String[]> segment) {
+        this.segment = segment;
+    }
+
+    public ArrayList<String[]> getSegment() {
+        return segment;
+    }
 
     public int getRowCount() {
         return segment.size();
@@ -13,16 +25,7 @@ public record FileSegment(ArrayList<String[]> segment) {
     }
 
     public String[] getSegmentAsArray() {
-        String[] result = new String[segment.size() * getColumnCount()];
-        for (int iRow = 0; iRow < segment.size(); iRow++) {
-            String[] row = segment.get(iRow);
-            for (int iColumn = 0; iColumn < row.length; iColumn++) {
-                String cell = row[iColumn];
-                result[(iRow * getColumnCount()) + iColumn] = cell;
-            }
-        }
-        return result;
+        return convertListToArray(segment);
     }
-
 }
 

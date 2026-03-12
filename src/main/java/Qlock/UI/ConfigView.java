@@ -1,6 +1,6 @@
 package Qlock.UI;
 
-import Qlock.Event;
+import Qlock.Utils.Event;
 
 import javax.swing.*;
 import java.awt.*;
@@ -44,6 +44,4 @@ public class ConfigView extends JPanel {
     public void addListener(ConfigViewEventListener listener) {
         listeners.add(listener);
     }
-
-
 }

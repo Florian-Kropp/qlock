@@ -1,4 +1,4 @@
-package Qlock;
+package Qlock.Utils;
 
 public record Event(String action) {
 }

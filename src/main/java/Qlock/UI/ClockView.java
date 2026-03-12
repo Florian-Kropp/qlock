@@ -2,7 +2,7 @@ package Qlock.UI;
 
 import Qlock.Pattern.Pattern;
 import Qlock.Pattern.ClockWord;
-import Qlock.Event;
+import Qlock.Utils.Event;
 
 import javax.swing.*;
 import java.awt.*;

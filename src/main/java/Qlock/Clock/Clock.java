@@ -1,8 +1,8 @@
 package Qlock.Clock;
 
-import Qlock.FktHelp;
 import Qlock.Pattern.ClockWord;
 import Qlock.Pattern.PatternType;
+import Qlock.Pattern.Utils.RuleSet;
 
 import java.time.LocalTime;
 import java.util.ArrayList;
@@ -32,11 +32,13 @@ public class Clock {
         scheduler = Executors.newSingleThreadScheduledExecutor();
         Runnable clock = () -> {
             Integer[] time = getTime();
+            if (patternType.getName().equals("Normal")) {
+                time[0] = (time[0] / 5) * 5;
+            }
             ArrayList<ClockWord> activeWords = new ArrayList<>();
             for (ClockWord clockWord : patternType.getWords()) {
-                int[] minutes = clockWord.getHelper().getMinutes();
-                int[] hours = clockWord.getHelper().getHours();
-                if (FktHelp.IsIntInArray(minutes, time[0]) && FktHelp.IsIntInArray(hours, time[1])) {
+                RuleSet ruleSet = clockWord.getRuleSet();
+                if (ruleSet.search(time[0], time[1])) {
                     System.out.println(clockWord.getWord() + " wird aktiviert.");
                     activeWords.add(clockWord);
                 }

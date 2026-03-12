@@ -1,13 +1,14 @@
-package Qlock.Pattern;
+package Qlock.Pattern.Utils;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class RuleSet {
 
     private final ArrayList<Rule> rules;
 
-    public RuleSet() {
-        rules = new ArrayList<>();
+    public RuleSet(Rule... rules) {
+        this.rules = new ArrayList<>(Arrays.asList(rules));
     }
 
     public boolean search(int minute, int hour) {
@@ -23,4 +24,11 @@ public class RuleSet {
         rules.add(rule);
     }
 
+    public void addRules(Rule[] rules) {
+        this.rules.addAll(Arrays.asList(rules));
+    }
+
+    public ArrayList<Rule> getRules() {
+        return rules;
+    }
 }

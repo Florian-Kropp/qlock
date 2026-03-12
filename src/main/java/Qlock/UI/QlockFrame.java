@@ -14,5 +14,4 @@ public class QlockFrame extends JFrame {
         setLayout(new BorderLayout());
         setVisible(true);
     }
-
 }

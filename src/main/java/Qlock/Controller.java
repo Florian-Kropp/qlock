@@ -4,6 +4,7 @@ import Qlock.Clock.Clock;
 import Qlock.Pattern.ClockWord;
 import Qlock.Pattern.PatternManager;
 import Qlock.UI.UI;
+import Qlock.Utils.Event;
 
 public class Controller {
     private PatternManager patternManager;
@@ -32,8 +33,8 @@ public class Controller {
         }
     }
 
+    //todo eventuell Event Objekt integrieren und umbenennen in handleClockEvent oder so
     private void onUpdate(ClockWord[] activeWords) {
         ui.updateClockView(activeWords);
     }
-
 }
