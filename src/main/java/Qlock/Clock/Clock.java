@@ -18,7 +18,7 @@ public class Clock {
     }
 
     private final List<ClockUpdateListener> listeners = new ArrayList<>();
-    private final PatternType patternType;
+    private PatternType patternType;
     private ScheduledExecutorService scheduler;
 
     public Clock(PatternType patternType) {
@@ -48,6 +48,10 @@ public class Clock {
             }
         };
         scheduler.scheduleAtFixedRate(clock, 0, PERIOD, TIMEUNIT);
+    }
+
+    public void setPatternType(PatternType type) {
+        patternType = type;
     }
 
     public void stopClock() {

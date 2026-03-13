@@ -11,7 +11,7 @@ public class Advanced {
 
     public static Pattern createAdvanced() {
         PatternType type = createAdvancedType();
-        return new Pattern(createAdvancedGrid(), createAdvancedLexicon(type), type);
+        return new Pattern("Advanced1", type, createAdvancedLexicon(type), createAdvancedGrid());
     }
 
     public static PatternType createAdvancedType() {

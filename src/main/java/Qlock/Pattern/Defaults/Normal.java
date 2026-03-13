@@ -11,7 +11,7 @@ public class Normal {
 
     public static Pattern createNormal() {
         PatternType type = createNormalType();
-        return new Pattern(createNormalGrid(), createNormalLexicon(type), type);
+        return new Pattern("Normal1", type, createNormalLexicon(type), createNormalGrid());
     }
 
     public static PatternType createNormalType() {

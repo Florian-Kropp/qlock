@@ -32,7 +32,12 @@ public class ConfigView extends JPanel {
     }
 
     public void showView() {
-        //todo
+        panelCenter.removeAll();
+        JButton buttonSwitch = new JButton("Switch Pattern");
+        buttonSwitch.addActionListener(e -> {
+            notifyListeners(new Event("SWITCH_PATTERN"));
+        });
+        panelCenter.add(buttonSwitch);
     }
 
     private void notifyListeners(Event event) {

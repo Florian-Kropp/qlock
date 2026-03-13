@@ -13,26 +13,21 @@ import java.util.Map;
 
 public class PatternExport {
 
-    private final String path;
-    private final String name;
-
-    public PatternExport(String name) {
-        this.name = name;
-        path = Settings.FILES_PATH + this.name;
-        File dir = new File(path);
-        if (dir.mkdir()) {
-            System.out.println("Erfolgreich Ordner " + name + "erstellt.");
-        }
-    }
+    private String path;
 
     public void exportPattern(Pattern pattern) {
+        path = Settings.FILES_PATH + pattern.getType().getName();
+        File dir = new File(path);
+        if (dir.mkdir()) {
+            System.out.println("Erfolgreich Ordner " + pattern.getType().getName() + " erstellt.");
+        }
         exportType(pattern.getType());
-        exportGrid(pattern.getGrid());
-        exportLexicon(pattern.getLexicon());
+        exportGrid(pattern.getGrid(), pattern.getName());
+        exportLexicon(pattern.getLexicon(), pattern.getName());
     }
 
     public void exportType(PatternType type) {
-        try (BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(path + File.separator + name + "Type.csv"))) {
+        try (BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(path + File.separator + type.getName() + "Type.csv"))) {
             for (ClockWord word : type.getWords()) {
                 bufferedWriter.write(word.getWord() + ";");
                 RuleSet rules = word.getRuleSet();
@@ -44,10 +39,9 @@ public class PatternExport {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        System.out.println("Erfolgreich FallbackType erstellt.");
     }
 
-    public void exportGrid(FileSegment grid) {
+    public void exportGrid(FileSegment grid, String name) {
         try (BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(path + File.separator + name + "Grid.csv"))) {
            for (String[] line : grid.getSegment()) {
                for (String string : line) {
@@ -58,10 +52,9 @@ public class PatternExport {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        System.out.println("Erfolgreich FallbackGrid erstellt.");
     }
 
-    public void exportLexicon(Lexicon lexicon) {
+    public void exportLexicon(Lexicon lexicon, String name) {
         try (BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(path + File.separator + name + "Lexicon.csv"))) {
             HashMap<ClockWord, int[]> lexiconMap  = lexicon.getLexiconAsMap();
             for (Map.Entry<ClockWord, int[]> entry : lexiconMap.entrySet()) {
@@ -73,7 +66,6 @@ public class PatternExport {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        System.out.println("Erfolgreich FallbackLexicon erstellt.");
     }
 
 

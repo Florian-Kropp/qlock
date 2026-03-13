@@ -21,12 +21,9 @@ public class Settings {
 
     public static String get(String key) {
         String value = properties.getProperty(key);
-        if (value == null) {
-            setDefaults();
-            value = properties.getProperty(key);
-        }
         return (value != null) ? value : "";
     }
+
     public static void set(String key, String value) {properties.setProperty(key, value);}
 
     public static void setDefaults() {

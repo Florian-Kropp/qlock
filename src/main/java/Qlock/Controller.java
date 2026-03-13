@@ -31,6 +31,16 @@ public class Controller {
             ui.showClockView(patternManager.getCurrentPattern());
             clock.startClock();
         }
+        else if (event.action().equals("SWITCH_PATTERN")) {
+            if (patternManager.getCurrentPattern().getName().equals("Normal1")) {
+                patternManager.setCurrentPattern(patternManager.getPattern("Advanced1"));
+            } else {
+                patternManager.setCurrentPattern(patternManager.getPattern("Normal1"));
+            }
+            ui.showClockView(patternManager.getCurrentPattern());
+            clock.setPatternType(patternManager.getCurrentPattern().getType());
+            clock.startClock();
+        }
     }
 
     //todo eventuell Event Objekt integrieren und umbenennen in handleClockEvent oder so
