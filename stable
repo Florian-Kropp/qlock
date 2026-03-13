@@ -1,0 +1,35 @@
+[33mcommit e12668dbab1586a2a45c01132c4d1ade002979fa[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m
+Author: Florian Kropp <kroppf@bewotec.local>
+Date:   Fri Mar 13 13:48:50 2026 +0100
+
+    stable
+
+[33mcommit 346ca55824c202156f12f4ef7d9d20c0903c874b[m
+Author: Florian Kropp <kroppf@bewotec.local>
+Date:   Thu Mar 12 13:51:10 2026 +0100
+
+    commit
+
+[33mcommit 7f2385bdb19322912953991d3aa9544f20ec5a50[m[33m ([m[1;31morigin/master[m[33m)[m
+Author: Florian Kropp <kroppf@bewotec.local>
+Date:   Tue Mar 10 15:31:19 2026 +0100
+
+    not stable
+
+[33mcommit 84e1dd2f651919a0f27cc024b7a0f293dd84a96f[m
+Author: Florian Kropp <kroppf@bewotec.local>
+Date:   Mon Mar 9 16:19:28 2026 +0100
+
+    Umstrukturierung von UI, Logik und Pattern. PatternType ADVANCED ist jetzt implementiert und funktioniert
+
+[33mcommit 4931cc1c5cee1d9064ce4870d7d6be59d5e75ebf[m
+Author: Florian Kropp <kroppf@bewotec.local>
+Date:   Fri Mar 6 15:47:13 2026 +0100
+
+    commit
+
+[33mcommit dc6bc51ee18699e60745461e807ea40566a247ec[m
+Author: Florian Kropp <kroppf@bewotec.local>
+Date:   Fri Mar 6 09:26:02 2026 +0100
+
+    Init comit
